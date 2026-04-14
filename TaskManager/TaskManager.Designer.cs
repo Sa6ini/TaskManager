@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
             textBox_Name = new TextBox();
             button_Add = new Button();
             TaskPriority = new NumericUpDown();
@@ -39,7 +38,6 @@
             label4 = new Label();
             monthCalendar1 = new MonthCalendar();
             num_Duration = new NumericUpDown();
-            timer1 = new System.Windows.Forms.Timer(components);
             comboBox_hours = new ComboBox();
             label6 = new Label();
             dataGridTasks = new DataGridView();
@@ -49,6 +47,7 @@
             Until = new DataGridViewTextBoxColumn();
             Complete = new DataGridViewCheckBoxColumn();
             progressBar1 = new ProgressBar();
+            button_Undo = new Button();
             ((System.ComponentModel.ISupportInitialize)TaskPriority).BeginInit();
             ((System.ComponentModel.ISupportInitialize)num_Duration).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dataGridTasks).BeginInit();
@@ -139,12 +138,6 @@
             num_Duration.TabIndex = 11;
             num_Duration.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
-            // timer1
-            // 
-            timer1.Enabled = true;
-            timer1.Interval = 60000;
-            timer1.Tick += timer1_Tick;
-            // 
             // comboBox_hours
             // 
             comboBox_hours.FormattingEnabled = true;
@@ -172,6 +165,8 @@
             dataGridTasks.Name = "dataGridTasks";
             dataGridTasks.Size = new Size(553, 514);
             dataGridTasks.TabIndex = 16;
+            dataGridTasks.CellValueChanged += dataGridTasks_CellValueChanged;
+            dataGridTasks.CurrentCellDirtyStateChanged += dataGridTasks_CurrentCellDirtyStateChanged;
             // 
             // columnName
             // 
@@ -210,11 +205,22 @@
             progressBar1.Size = new Size(553, 23);
             progressBar1.TabIndex = 17;
             // 
+            // button_Undo
+            // 
+            button_Undo.Location = new Point(287, 20);
+            button_Undo.Name = "button_Undo";
+            button_Undo.Size = new Size(114, 23);
+            button_Undo.TabIndex = 18;
+            button_Undo.Text = "Undo";
+            button_Undo.UseVisualStyleBackColor = true;
+            button_Undo.Click += button_Undo_Click;
+            // 
             // TaskManager
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1084, 602);
+            Controls.Add(button_Undo);
             Controls.Add(progressBar1);
             Controls.Add(dataGridTasks);
             Controls.Add(label6);
@@ -250,7 +256,6 @@
         private Label label4;
         private MonthCalendar monthCalendar1;
         private NumericUpDown num_Duration;
-        private System.Windows.Forms.Timer timer1;
         private ComboBox comboBox_hours;
         private Label label6;
         private DataGridView dataGridTasks;
@@ -260,5 +265,6 @@
         private DataGridViewTextBoxColumn Priority;
         private DataGridViewTextBoxColumn Until;
         private DataGridViewCheckBoxColumn Complete;
+        private Button button_Undo;
     }
 }
